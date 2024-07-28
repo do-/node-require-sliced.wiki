@@ -20,7 +20,7 @@ const codeRegistry = new ModuleMap ({
 // merger: new myObjectMerger (someOptions)
 })
 
-// codeRegistry.load () 
+codeRegistry.load () 
   // all at once: makes sense when watch === false
 
 const module = codeRegistry.get ('users') 
