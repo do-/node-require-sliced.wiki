@@ -7,15 +7,20 @@ npm i require-sliced
 
 # Usage
 ```js
-const {ModuleLoader} = require ('require-sliced')
+const {ModuleMap} = require ('require-sliced')
 
-const myModuleLoader = new ModuleLoader ({
+const codeRegistry = new ModuleMap ({
   dir: {
     root: ['/opt/myProject'], 
-//    filter: (str, arr) => arr.at (-2) === 'Content', // **/Content/*
+//    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
 //    live: false,
   },
 // ext: '.js',
 // watch: false,
+// merger: new myObjectMerger (someOptions)
 })
+
+// codeRegistry.load () // all at once: makes sense when watch === false
+
+codeRegistry.get ('users').selectUsers ()
 ```
