@@ -1,7 +1,7 @@
 `ObjectMerger` is a helper class with one main method called `merge` doing basically the same as [`Object.assign ()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign), but in a recursive manner and with array concatenation:
 
 ```js
-const {ObjectMerger} = require ('doix')
+const {ObjectMerger} = require ('require-sliced')
 const om = new ObjectMerger ()
 
 const t1 = {
