@@ -15,7 +15,7 @@ const myModuleLoader = new ModuleLoader ({
 // watch: false,
 })
 ```
-The only parameter here is a bag of options (see below). For the `dir` option, a [DirList](DirList) instance is created, other ones are stored as is in eponymous properties.
+The only parameter here is a bag of options (see below). For the `dir` option, a [DirList](https://github.com/do-/node-dir-list/wiki/DirList) instance is created, other ones are stored as is in eponymous properties.
 
 ## Options
 | Name | Default value| Description
