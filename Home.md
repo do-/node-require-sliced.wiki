@@ -10,7 +10,7 @@ npm i require-sliced
 const {ModuleMap} = require ('require-sliced')
 
 const codeRegistry = new ModuleMap ({
-  dir: {
+  dir: { // see https://www.npmjs.com/package/fs-iterators
     root: ['/opt/myProject'], 
 //    filter: (str, arr) => arr.at (-1) === 'API', // **/API/*
 //    live: false,
