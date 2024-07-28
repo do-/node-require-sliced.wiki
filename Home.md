@@ -12,7 +12,7 @@ const {ModuleMap} = require ('require-sliced')
 const codeRegistry = new ModuleMap ({
   dir: {
     root: ['/opt/myProject'], 
-//    filter: (str, arr) => arr.at (-2) === 'Model', // **/Model/*
+//    filter: (str, arr) => arr.at (-1) === 'API', // **/API/*
 //    live: false,
   },
 // ext: '.js',
