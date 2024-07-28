@@ -1,0 +1,1 @@
+`require-sliced` is a node.js library implementing some tools for working with [modules](https://nodejs.org/api/modules.html) which source code is spread across multiple eponymous files located in different directories.
