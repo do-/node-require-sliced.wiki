@@ -1,4 +1,10 @@
-`require-sliced` is a node.js library implementing tools for working with [modules](https://nodejs.org/api/modules.html) which source code is spread across multiple eponymous files located in different directories.
+`require-sliced` is a node.js library implementing tools for working with [modules](https://nodejs.org/api/modules.html) whose source code may be spread across multiple eponymous files located in different directories.
+
+Consider a large application with the business logic implemented as a set of modules organized in topical directories, say `/crm`, `/hr` and so on. It may be convenient to have a common `users` module with some methods defined in `/crm/users.js` and others in `/hr/users.js`.
+
+`require-sliced` lets developers do just that: it features the [ModuleMap](https://github.com/do-/node-require-sliced/wiki/ModuleMap) class designed to act as a registry of modules given as multiple partial source files in a limited set of directories.
+
+In trivial cases, with all distinct property names, parts of a module are merged as with the standard [Object.assign()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign). But names can occur more than once, and the subclassable [ObjectMerger](https://github.com/do-/node-require-sliced/wiki/ObjectMerger) is provided for dealing with such situations.
 
 # Installation
 ```sh
