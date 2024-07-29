@@ -1,6 +1,6 @@
 `ModuleMap` is a class representing a collection of [modules](https://nodejs.org/api/modules.html):
 * [loaded](ModuleLoader) from known filtered subtrees of the filesystem
-* and then recursively [merged](ObjectMerger) by name.
+* and then recursively [merged](https://github.com/do-/node-subclassable-object-merger/wiki) by name.
 
 It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) descendant with:
 *  [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) keys corresponding to modules' [base](https://nodejs.org/api/path.html#pathbasenamepath-suffix) file names
@@ -28,7 +28,7 @@ const myModuleMap = new ModuleMap ({
 ```
 The only parameter here is a bag of options where:
 * `dir`, `ext`, and `watch` are passed to the [ModuleLoader](ModuleLoader) constructor, which result is stored as the `loader` property;
-* `merger`, a new [ObjectMerger](ObjectMerger) by default, is stored as is.
+* `merger`, a new [ObjectMerger](https://github.com/do-/node-subclassable-object-merger/wiki) by default, is stored as is.
 
 # Methods
 ## get (key)
@@ -39,15 +39,15 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
     * if none if found, it throws an Error;
   * each `value` obtained is stored by calling `set (key, value)` (with merging, see below);
 * finally, 
-  * the `complete` event is emitted by means of [`merger`](ObjectMerger);
+  * the `complete` event is emitted by means of [`merger`](https://github.com/do-/node-subclassable-object-merger/wiki);
   * `super.get (key)` is returned.
 
 ## load ()
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
 * stores it by calling `set (name, module)` (with merging, see below);
-* finally, emits the `complete` event by means of [`merger`](ObjectMerger) for each existing entry.
+* finally, emits the `complete` event by means of [`merger`](https://github.com/do-/node-subclassable-object-merger/wiki) for each existing entry.
 
 ## set (key, value)
-The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](ObjectMerger) into the old one instead of overwriting it.
+The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](https://github.com/do-/node-subclassable-object-merger/wiki) into the old one instead of overwriting it.
 
 In this class, `set` is called internally by `get` and `load` and not intended for direct use.
