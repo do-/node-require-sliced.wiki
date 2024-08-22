@@ -11,7 +11,9 @@ Overall, this class represents a registry of application code.
 # Static properties
 | Name | Description |
 |-|-|
-| `ModuleMap.MODULE_NAME` | Each module fetched with `get (key)` have this property set to `key`|
+| `ModuleMap.MODULE_NAME` | Each module fetched with `get (name)` have this property set to `name`|
+| `ModuleMap.MODULE` | Each method fetched with `getMethod (_, __)` have this property set to the containing module|
+| `ModuleMap.METHOD_NAME` | Each method fetched with `getMethod (_, name)` have this property set to `name`|
 
 # Constructor
 
@@ -48,7 +50,7 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
   * `super.get (key)` is returned.
 
 ## `getMethod (moduleName, methodName)`
-Fetches the module with `get (moduleName)` and returns its method called `methodName`.
+Fetches the module with `get (moduleName)` and returns its method called `methodName` with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set.
 
 ## `load ()`
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
