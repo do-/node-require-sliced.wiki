@@ -8,6 +8,11 @@ It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 
 Overall, this class represents a registry of application code.
 
+# Static properties
+| Name | Description |
+|-|-|
+| `ModuleMap.MODULE_NAME` | Each module fetched with `get (key)` have this property set to `key`|
+
 # Constructor
 
 The standard [constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map) is totally overridden, there is no way to set the initial content to ModuleMap.
