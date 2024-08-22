@@ -59,6 +59,8 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
 ## `getMethod (moduleName, methodName)`
 Fetches the module with `get (moduleName)` and returns its method called `methodName` with `[ModuleMap.MODULE]` and `[ModuleMap.METHOD_NAME]` properties set.
 
+May throw `ModuleMap.ModuleNotFoundError`, `ModuleMap.MethodNotFoundError` or `ModuleMap.NotAMethodError`.
+
 ## `load ()`
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
 * stores it by calling `set (name, module)` (with merging, see below);
