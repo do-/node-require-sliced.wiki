@@ -36,7 +36,7 @@ The only parameter here is a bag of options where:
 * `merger`, a new [ObjectMerger](https://github.com/do-/node-subclassable-object-merger/wiki) by default, is stored as is.
 
 # Methods
-## get (key)
+## `get (key)`
 The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get) method is rewritten so:
 * the `key` must be a [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String);
 * if `key` is not found or `loader.isModified (key)` returns `true`:
@@ -47,12 +47,15 @@ The standard [get](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
   * the `complete` event is emitted by means of [`merger`](https://github.com/do-/node-subclassable-object-merger/wiki);
   * `super.get (key)` is returned.
 
-## load ()
+## `getMethod (moduleName, methodName)`
+Fetches the module with `get (moduleName)` and returns its method called `methodName`.
+
+## `load ()`
 This method scans through `loader.requireAll ()` result and for each `[name, module]` pair obtained:
 * stores it by calling `set (name, module)` (with merging, see below);
 * finally, emits the `complete` event by means of [`merger`](https://github.com/do-/node-subclassable-object-merger/wiki) for each existing entry.
 
-## set (key, value)
+## `set (key, value)`
 The standard [set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) method is rewritten so for an existing `key`, the new `value` is [`merged`](https://github.com/do-/node-subclassable-object-merger/wiki) into the old one instead of overwriting it.
 
 In this class, `set` is called internally by `get` and `load` and not intended for direct use.
