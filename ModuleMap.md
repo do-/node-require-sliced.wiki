@@ -9,11 +9,18 @@ It is a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Referenc
 Overall, this class represents a registry of application code.
 
 # Static properties
+## Symbols
 | Name | Description |
 |-|-|
 | `ModuleMap.MODULE_NAME` | Each module fetched with `get (name)` have this property set to `name`|
 | `ModuleMap.MODULE` | Each method fetched with `getMethod (_, __)` have this property set to the containing module|
 | `ModuleMap.METHOD_NAME` | Each method fetched with `getMethod (_, name)` have this property set to `name`|
+## Error subclasses
+| Name | Description |
+|-|-|
+| `ModuleMap.ModuleNotFoundError` | Thrown by `getMethod (moduleName, _)` if `moduleName` is not found
+| `ModuleMap.MethodNotFoundError` | Thrown by `getMethod (moduleName, methodName)` if the module loaded doesn't contain `methodName`
+| `ModuleMap.NotAMethodError` | Thrown by `getMethod (moduleName, methodName)` if the property named `methodName` didn't happen to be a function
 
 # Constructor
 
